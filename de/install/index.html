@@ -69,19 +69,28 @@
 
     <section aria-labelledby="install-heading">
       <h2 id="install-heading">1. Studio installieren</h2>
-      <p>Wählen Sie Ihren Editor. Für Microsoft VS Code laden Sie die Erweiterungsdatei direkt von GitHub herunter. Für JetBrains und Obsidian gibt es separate Plugins.</p>
+      <h3 id="vscodium">Empfohlener Editor: VSCodium</h3>
+      <p>Mit VSCodium bearbeiten Sie Transitrix-Modelle und öffnen die Vorschau in Studio. VSCodium nutzt standardmäßig Open VSX, sodass Sie Studio direkt im Editor ohne VSIX-Download installieren können.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://vscodium.com/#install">VSCodium herunterladen</a>
+        <a class="btn" href="/install/go/openvsx/">Studio auf Open VSX ansehen</a>
+      </div>
+      <ol class="qs-steps">
+        <li>Öffnen Sie in VSCodium den Bereich <em>Erweiterungen</em> und suchen Sie nach <code>@id:transitrix.transitrix-studio</code>.</li>
+        <li>Installieren Sie <strong>Transitrix Studio</strong> und öffnen Sie anschließend das Beispiel weiter unten.</li>
+      </ol>
+      <h3>Sie verwenden bereits Microsoft VS Code?</h3>
+      <p>Installieren Sie die Studio-Erweiterung aus dem offiziellen GitHub-Release.</p>
       <div class="hero-actions" id="studio-vsix">
-        <a class="btn btn-primary" href="https://github.com/transitrix/transitrix-studio/releases/download/v3.12.0/transitrix-studio-3.12.0.vsix">Studio 3.12.0 für VS Code herunterladen (.vsix)</a>
+        <a class="btn" href="https://github.com/transitrix/transitrix-studio/releases/download/v3.12.0/transitrix-studio-3.12.0.vsix">Studio 3.12.0 für VS Code herunterladen (.vsix)</a>
       </div>
       <p>Öffnen Sie in VS Code <em>Erweiterungen &rarr; &hellip; &rarr; Aus VSIX installieren&hellip;</em> und wählen Sie die heruntergeladene Datei. Alternativ führen Sie im Download-Ordner <code>code --install-extension transitrix-studio-3.12.0.vsix</code> aus.</p>
       <p><a href="https://github.com/transitrix/transitrix-studio/releases/download/v3.12.0/transitrix-studio-3.12.0.vsix.sha256">SHA-256-Prüfsumme</a> &middot; <a href="https://github.com/transitrix/transitrix-studio/releases/tag/v3.12.0">Versionshinweise und Build-Nachweis für Studio 3.12.0 (EN)</a></p>
       <p>VS Code aktualisiert aus einer VSIX-Datei installierte Erweiterungen standardmäßig nicht automatisch. Laden Sie zum Aktualisieren die <a href="https://github.com/transitrix/transitrix-studio/releases">neuere Studio-VSIX-Datei</a> herunter und installieren Sie sie auf demselben Weg.</p>
       <div class="hero-actions" aria-label="Weitere Editoren und Bezugsquellen">
-        <a class="btn" href="/install/go/openvsx/">Open VSX</a>
         <a class="btn" href="/install/go/jetbrains/">JetBrains-IDEs</a>
         <a class="btn" href="#obsidian-install">Obsidian Desktop</a>
       </div>
-      <p>In VSCodium und Windsurf können Sie auch im Erweiterungen-Bereich nach <em>Transitrix Studio</em> suchen. Wird die Erweiterung in einem Editor nicht angezeigt, prüfen Sie, welche Installationswege dieser Editor unterstützt.</p>
       <p>Sequenz-, Zustands- und ER-/Klassendiagramme rendern nativ über PlantUML — keine zusätzliche Erweiterung nötig. Für leichtere, schnellere Ansichten installieren Sie zusätzlich <a href="https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid">Markdown Preview Mermaid Support</a> — dasselbe reine Textmodell, kein Lock-in.</p>
       <p><a href="/marketplace-status/" hreflang="en">Marketplace-Verlauf und Nachweise zu älteren Versionen (EN)</a></p>
       <h3 id="obsidian-install">Obsidian Desktop — manuelle Installation</h3>
