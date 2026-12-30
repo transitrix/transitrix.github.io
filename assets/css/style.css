@@ -1031,7 +1031,6 @@ button:focus-visible {
 
 /* Leave room for long element names when mobile readers enlarge their text. */
 main.wrap { padding-block: 2.5rem 4rem; }
-.site-nav li:last-child a { padding: 0.3rem 0.65rem; border: 1px solid var(--border); border-radius: 6px; color: var(--text); }
 .site-nav ul { align-items: center; }
 .card-link { margin-top: auto; padding-top: 1rem; }
 .card-link + .card-link { margin-top: 0; }
