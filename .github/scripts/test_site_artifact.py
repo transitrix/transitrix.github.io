@@ -69,6 +69,45 @@ class SiteArtifactTests(unittest.TestCase):
                     if href.startswith("/"):
                         self.assertTrue((root / href.lstrip("/") / "index.html").is_file())
 
+    def test_install_walkthroughs_are_static_until_activated(self):
+        class Elements(HTMLParser):
+            def __init__(self, html):
+                super().__init__()
+                self.tags = []
+                self.feed(html)
+
+            def handle_starttag(self, tag, attrs):
+                self.tags.append((tag, dict(attrs)))
+
+        root = Path.cwd()
+        paths = set(consumer_paths(root))
+        for locale in ("", "de/"):
+            with self.subTest(locale=locale):
+                html = (root / locale / "install/index.html").read_text()
+                tags = Elements(html).tags
+                self.assertFalse(any(attrs.get("src", "").endswith(".gif") for _, attrs in tags))
+                for ident, stem, width, height in (
+                    ("studio-vscodium-demo", "studio-install-vscodium-v1", "1200", "800"),
+                    ("studio-vsix-demo", "studio-install-vsix-v3", "1280", "802"),
+                ):
+                    i = next(i for i, (_, attrs) in enumerate(tags) if attrs.get("id") == ident)
+                    self.assertEqual(tags[i][0], "figure")
+                    tag, link = tags[i + 2]
+                    self.assertEqual(tag, "a")
+                    self.assertEqual(link["href"], f"/assets/demos/{stem}.gif")
+                    self.assertNotIn("download", link)
+                    self.assertTrue(link.get("aria-label"))
+                    self.assertTrue(link.get("data-replay-label"))
+                    tag, image = tags[i + 3]
+                    self.assertEqual(tag, "img")
+                    self.assertEqual(image["src"], f"/assets/demos/{stem}-poster.png")
+                    self.assertEqual((image["width"], image["height"]), (width, height))
+                    self.assertTrue(image.get("alt"))
+                    self.assertIn(link["href"].lstrip("/"), paths)
+                    self.assertIn(image["src"].lstrip("/"), paths)
+                self.assertTrue(any(tag == "script" and attrs.get("src", "").endswith("/assets/js/walkthrough.js")
+                                    for tag, attrs in tags))
+
     def test_learning_path_can_be_followed_forward_and_backward(self):
         steps = ["what-is-transitrix", "vs-drawing-tools", "enterprise-as-text", "do-i-need-dsm",
                  "which-editor", "install", "strategy-and-behaviour", "is-it-open-source"]
