@@ -16,6 +16,8 @@ admits future files.
 - `assets/css/style.css`
 - `assets/demos/studio-install-vsix-poster.png`
 - `assets/demos/studio-install-vsix.gif`
+- `assets/demos/studio-install-vsix-v3-poster.png`
+- `assets/demos/studio-install-vsix-v3.gif`
 - `assets/fonts/ibm-plex/OFL.txt`
 - `assets/img/apple-touch-icon.png`
 - `assets/img/dsm-one-model-three-dates.png`
