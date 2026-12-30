@@ -1041,6 +1041,35 @@ main.wrap { padding-block: 2.5rem 4rem; }
 .hero-note { color: var(--muted); font-size: 0.85rem; margin: 0.5rem 0 0; }
 .product-shot { padding: 0.5rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .product-shot img { border-radius: 7px; }
+/* Static walkthrough poster; the animation is requested only after activation. */
+.walkthrough-demo { max-width: 32rem; margin: 1rem 0 1.5rem; }
+.walkthrough-demo figcaption { margin: 0 0 0.5rem; font-size: 1rem; color: var(--text); font-weight: 600; }
+.walkthrough-play { position: relative; display: block; border-radius: 7px; text-decoration: none; }
+.walkthrough-play:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.walkthrough-control {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  max-width: 90%;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+.walkthrough-control[hidden] { display: none; }
+.walkthrough-play:hover .walkthrough-control { box-shadow: 0 3px 14px rgba(0, 0, 0, 0.5); }
 .hero-split { display: grid; gap: 0.5rem; }
 .hero-split > * { min-width: 0; margin: 0; }
 .hero-split h1 { font-size: clamp(1.65rem, 3vw, 2.55rem); }

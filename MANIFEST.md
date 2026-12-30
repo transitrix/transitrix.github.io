@@ -18,6 +18,8 @@ admits future files.
 - `assets/demos/studio-install-vsix.gif`
 - `assets/demos/studio-install-vsix-v3-poster.png`
 - `assets/demos/studio-install-vsix-v3.gif`
+- `assets/demos/studio-install-vscodium-v1-poster.png`
+- `assets/demos/studio-install-vscodium-v1.gif`
 - `assets/fonts/ibm-plex/OFL.txt`
 - `assets/img/apple-touch-icon.png`
 - `assets/img/dsm-one-model-three-dates.png`
@@ -27,6 +29,7 @@ admits future files.
 - `assets/img/studio-preview.gif`
 - `assets/img/transitrix-icon.svg`
 - `assets/js/theme.js`
+- `assets/js/walkthrough.js`
 - `assets/og/transitrix-og.png`
 - `assets/wallpapers/archimate-layers-aspects/archimate-layers-aspects-1920x1080.png`
 - `assets/wallpapers/archimate-layers-aspects/archimate-layers-aspects-2560x1440.png`
