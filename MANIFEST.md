@@ -14,6 +14,8 @@ admits future files.
 - `.well-known/security.txt`
 - `CNAME`
 - `assets/css/style.css`
+- `assets/demos/studio-install-vsix-poster.png`
+- `assets/demos/studio-install-vsix.gif`
 - `assets/fonts/ibm-plex/OFL.txt`
 - `assets/img/apple-touch-icon.png`
 - `assets/img/dsm-one-model-three-dates.png`
