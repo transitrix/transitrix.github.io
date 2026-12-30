@@ -47,11 +47,11 @@ class SiteArtifactTests(unittest.TestCase):
                 expected = [
                     ("/methodology/", "Methodik (EN)" if german else "Methodology"),
                     ("/studio/", "Studio (EN)" if german else "Studio"),
+                    ("/de/install/" if german else "/install/", "Installieren" if german else "Install"),
                     ("/de/dsl-examples/" if german else "/dsl-examples/", "Beispiele" if german else "Examples"),
                     ("/learn/", "Lernen (EN)" if german else "Learn"),
                     ("/library/", "Bibliothek (EN)" if german else "Library"),
                     ("/downloads/", "Downloads"),
-                    ("/de/install/" if german else "/install/", "Installieren & starten" if german else "Install & start"),
                 ]
                 self.assertEqual(menus[0]["label"], "Hauptnavigation" if german else "Primary")
                 self.assertEqual([(a["href"], a["text"].strip()) for a in menus[0]["links"]], expected)
@@ -60,6 +60,11 @@ class SiteArtifactTests(unittest.TestCase):
                     self.assertEqual(overview_link.get("hreflang"), "en" if german else None)
                     destination = overview_link["href"].lstrip("/") + "index.html"
                     self.assertEqual(overview_link.get("aria-current"), "page" if path == destination else None)
+                install_link = menus[0]["links"][2]
+                self.assertNotIn("class", install_link)
+                self.assertNotIn("role", install_link)
+                self.assertNotIn("target", install_link)
+                self.assertEqual(install_link.get("aria-current"), "page" if path == ("de/install/index.html" if german else "install/index.html") else None)
                 for href, _ in expected:
                     if href.startswith("/"):
                         self.assertTrue((root / href.lstrip("/") / "index.html").is_file())
