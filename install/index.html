@@ -69,20 +69,29 @@
 
     <section aria-labelledby="install-heading">
       <h2 id="install-heading">1. Install Studio</h2>
-      <p>Choose your editor. For Microsoft VS Code, download the extension file directly from GitHub. JetBrains and Obsidian have separate plugins.</p>
-      <div class="hero-actions" id="studio-vsix">
-        <a class="btn btn-primary" href="https://github.com/transitrix/transitrix-studio/releases/download/v3.12.0/transitrix-studio-3.12.0.vsix">Download Studio 3.12.0 for VS Code (.vsix)</a>
+      <h3 id="vscodium">Recommended editor: VSCodium</h3>
+      <p>Use VSCodium to edit Transitrix models and preview them with Studio. It uses Open VSX by default, so you can install Studio from the editor without downloading a VSIX.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://vscodium.com/#install">Get VSCodium</a>
+        <a class="btn" href="/install/go/openvsx/">View Studio on Open VSX</a>
       </div>
-      <p>In VS Code, open <em>Extensions &rarr; &hellip; &rarr; Install from VSIX&hellip;</em> and select the downloaded file. Or run <code>code --install-extension transitrix-studio-3.12.0.vsix</code> from the download folder.</p>
+      <ol class="qs-steps">
+        <li>Open <em>Extensions</em> in VSCodium and search for <code>@id:transitrix.transitrix-studio</code>.</li>
+        <li>Install <strong>Transitrix Studio</strong>, then open the example below.</li>
+      </ol>
+      <h3>Already use Microsoft VS Code?</h3>
+      <p>Install the Studio extension file from the official GitHub release.</p>
+      <div class="hero-actions" id="studio-vsix">
+        <a class="btn" href="https://github.com/transitrix/transitrix-studio/releases/download/v3.12.0/transitrix-studio-3.12.0.vsix">Download Studio 3.12.0 for VS Code (.vsix)</a>
+      </div>
+      <p>In VS Code, open <em>Extensions &rarr; &hellip; &rarr; Install from VSIX&hellip;</em> and select the downloaded file. Or run <code>code --install-extension</code> <code>transitrix-studio-3.12.0.vsix</code> from the download folder.</p>
       <p><a href="https://github.com/transitrix/transitrix-studio/releases/download/v3.12.0/transitrix-studio-3.12.0.vsix.sha256">SHA-256 checksum</a> &middot; <a href="https://github.com/transitrix/transitrix-studio/releases/tag/v3.12.0">Studio 3.12.0 release notes and build verification</a></p>
       <p>VS Code does not auto-update extensions installed from VSIX by default. To update, <a href="https://github.com/transitrix/transitrix-studio/releases">download the newer Studio VSIX</a> and install it the same way.</p>
       <div class="hero-actions" aria-label="Other editors and sources">
-        <a class="btn" href="/install/go/openvsx/">Open VSX</a>
         <a class="btn" href="/install/go/jetbrains/">JetBrains IDEs</a>
         <a class="btn" href="#obsidian-install">Obsidian Desktop</a>
       </div>
-      <p>VSCodium and Windsurf can also look for <em>Transitrix Studio</em> in their Extensions panel. If an editor does not show the extension, check that editor’s supported installation options.</p>
-      <p>Sequence, state and ER/class diagrams render natively via PlantUML — no extra extension needed. For lighter, quicker views, add <a href="https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid">Markdown Preview Mermaid Support</a> alongside it — same plain-text model, no lock-in.</p>
+      <p>Sequence, state and ER/class diagrams render natively via PlantUML, with no extra extension required.</p>
       <p><a href="/marketplace-status/" hreflang="en">Marketplace history and older release evidence (EN)</a></p>
       <h3 id="obsidian-install">Obsidian Desktop — manual installation</h3>
       <p><a href="https://youtu.be/DHuerTPGtHQ">Watch the Obsidian walkthrough (1:52, English narration)</a> to see source editing, goal diagrams and light/dark themes with close-ups and object highlights.</p>
@@ -112,7 +121,7 @@ https://raw.githubusercontent.com/transitrix/methodology/main/transitrix/skills/
         <li><strong>Empty folder</strong> — your organisation's Transitrix repository, from scratch: <code>canon/</code>, <code>field/</code>, <code>codex/</code> zones, the <code>transitrix.yaml</code> manifest, <code>AGENTS.md</code> role guides, and a GitHub Actions CI workflow that validates every pull request.</li>
         <li><strong>Existing repo</strong> — orients itself and adds a first file.</li>
       </ul>
-      <p>Either way, open the result in your editor — the diagram renders as you type. <a href="/install/go/claude/">Skill source →</a></p>
+      <p>Open a supported diagram file in your editor — Studio refreshes its preview when you save the file. To see changes without pressing Save each time, enable Auto Save in the editor. <a href="/install/go/claude/">Skill source →</a></p>
 
       <details class="optional-path">
         <summary>Using the Claude Code plugin workflow instead?</summary>
@@ -125,7 +134,7 @@ https://raw.githubusercontent.com/transitrix/methodology/main/transitrix/skills/
         </div>
       </details>
 
-      <p>No coding agent to hand? <a href="https://github.com/transitrix/acme-corp">Clone the worked example</a> instead and open any <code>.transitrix.yaml</code> file under <code>canon/</code> — see it rendered before you author your own.</p>
+      <p>No coding agent to hand? <a href="https://raw.githubusercontent.com/transitrix/methodology/v9.0.0/notations/examples/goals/strategy-2026.goals.transitrix.yaml">Download a sample Goals Tree YAML file</a> (save it as <code>strategy-2026.goals.transitrix.yaml</code>) and open it in VSCodium or VS Code with Studio installed. Change the name <code>Launch in 3 EU markets</code> to <code>Launch in 4 EU markets</code>, then save the file and see the goal update in the preview. For a full model, explore the <a href="https://github.com/transitrix/acme-corp">Acme worked example</a>.</p>
     </section>
 
     <section aria-labelledby="join-heading">
