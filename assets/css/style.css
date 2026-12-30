@@ -13,6 +13,10 @@
   --accent: var(--brand-secondary);
   --accent-dim: #b8842a;
   --cta: var(--brand-tertiary);
+  --button-primary-background: var(--brand-secondary);
+  --button-primary-foreground: #0c0f12;
+  --button-primary-hover-background: #b8842a;
+  --button-primary-focus-ring: var(--brand-secondary);
   --font-sans: "IBM Plex Sans", -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -28,6 +32,10 @@
   --accent: var(--brand-primary);
   --accent-dim: #2a6076;
   --cta: var(--brand-tertiary);
+  --button-primary-background: var(--brand-primary);
+  --button-primary-foreground: #f0f4f8;
+  --button-primary-hover-background: #2a6076;
+  --button-primary-focus-ring: var(--brand-primary);
 }
 
 [data-theme="light"] body {
@@ -1034,8 +1042,18 @@ main.wrap { padding-block: 2.5rem 4rem; }
 .site-nav ul { align-items: center; }
 .card-link { margin-top: auto; padding-top: 1rem; }
 .card-link + .card-link { margin-top: 0; }
-.btn-primary { background: var(--cta); border-color: var(--cta); color: #0c0f12; }
-.btn-primary:hover { background: var(--brand-secondary); color: #0c0f12; }
+/* Primary actions use their theme-specific component role. */
+.btn-primary {
+  background: var(--button-primary-background);
+  border-color: var(--button-primary-background);
+  color: var(--button-primary-foreground);
+}
+.btn-primary:hover {
+  background: var(--button-primary-hover-background);
+  border-color: var(--button-primary-hover-background);
+  color: var(--button-primary-foreground);
+}
+.btn-primary:focus-visible { outline-color: var(--button-primary-focus-ring); }
 .hero-link { font-size: 0.95rem; }
 .hero-actions { align-items: center; }
 .hero-note { color: var(--muted); font-size: 0.85rem; margin: 0.5rem 0 0; }
