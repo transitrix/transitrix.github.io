@@ -20,6 +20,8 @@ admits future files.
 - `assets/demos/studio-install-vsix-v3.gif`
 - `assets/demos/studio-install-vscodium-v1-poster.png`
 - `assets/demos/studio-install-vscodium-v1.gif`
+- `assets/drawio/v0.5.0/transitrix-core-elements.xml`
+- `assets/drawio/v0.5.0/transitrix.xml`
 - `assets/fonts/ibm-plex/OFL.txt`
 - `assets/img/apple-touch-icon.png`
 - `assets/img/dsm-one-model-three-dates.png`
