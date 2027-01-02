@@ -4,9 +4,15 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from check_publish_manifest import parse_manifest
 
 SCRIPT = Path(__file__).with_name("check_publish_manifest.py").resolve()
+
+
+def isolated_env():
+    """Drop inherited GIT_* settings: they would redirect fixture commands to a real repository."""
+    return {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
 
 
 class ManifestTests(unittest.TestCase):
@@ -31,14 +37,15 @@ class ManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="manifest-case-") as tmp:
             root = Path(tmp)
             def git(*args):
-                return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.PIPE)
+                return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.PIPE,
+                                               env=isolated_env())
             def put(path, text="fixture"):
                 target = root / path
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(text)
             def run(**env):
                 return subprocess.run([sys.executable, str(SCRIPT)], cwd=root, text=True,
-                                      capture_output=True, env={**os.environ, "BASE_SHA": "", "HEAD_SHA": "", **env})
+                                      capture_output=True, env={**isolated_env(), "BASE_SHA": "", "HEAD_SHA": "", **env})
             git("init", "-q")
             git("config", "user.name", "fixture")
             git("config", "user.email", "fixture@example.invalid")
@@ -67,6 +74,16 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(run(BASE_SHA="invalid", HEAD_SHA="invalid").returncode, 1)
             (root / "MANIFEST.md").unlink()
             self.assertEqual(run().returncode, 1)
+
+    def test_fixture_ignores_inherited_git_settings(self):
+        with tempfile.TemporaryDirectory(prefix="manifest-outer-") as tmp:
+            subprocess.check_call(["git", "init", "-q", tmp], env=isolated_env())
+            config = Path(tmp) / ".git" / "config"
+            before = config.read_bytes()
+            with patch.dict(os.environ, {"GIT_DIR": str(config.parent), "GIT_WORK_TREE": tmp}):
+                self.test_cli_full_tree_without_diff_context()
+            self.assertEqual(config.read_bytes(), before)
+            self.assertFalse((config.parent / "index").exists())
 
 
 if __name__ == "__main__":
